@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0D1117">
+    <meta name="description" content="مساعد تصويب البلياردو - مصمم لذوي الهمم">
+    <title>مساعد التصويب | Billiard Aim</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ═══════ Landing Screen ═══════ -->
+    <div id="landing" class="screen active">
+        <div class="landing-bg"></div>
+        <div class="landing-content">
+            <div class="logo-ring">
+                <div class="logo-inner">🎱</div>
+            </div>
+            <h1 class="title">مساعد التصويب</h1>
+            <p class="subtitle">Billiard Aim Assistant</p>
+            <p class="desc">تطبيق مصمم خصيصاً لمساعدة ذوي الهمم<br>في تصويب كرة البلياردو بدقة عالية</p>
+            
+            <button id="btnStart" class="btn-start" onclick="startApp()">
+                <span class="btn-icon">▶</span>
+                <span>تشغيل المساعد</span>
+            </button>
+
+            <div class="instructions-card">
+                <h3>📋 طريقة الاستخدام</h3>
+                <div class="step">1️⃣ اضغط "تشغيل" لبدء الطبقة</div>
+                <div class="step">2️⃣ حدد حدود الطاولة بسحب الإطار</div>
+                <div class="step">3️⃣ اضغط ✓ لتأكيد الحدود</div>
+                <div class="step">4️⃣ حرّك النقطة الخضراء (A) للكرة البيضاء</div>
+                <div class="step">5️⃣ حرّك النقطة الحمراء (B) للكرة الهدف</div>
+                <div class="step">6️⃣ استخدم الأسهم للتحريك الدقيق</div>
+                <div class="step">7️⃣ اضغط 🔒 لتثبيت الخطوط</div>
+            </div>
+
+            <p class="access-note">♿ مصمم بعناية لسهولة الاستخدام وإمكانية الوصول</p>
+        </div>
+    </div>
+
+    <!-- ═══════ Aim Screen (Canvas) ═══════ -->
+    <div id="aimScreen" class="screen">
+        <canvas id="aimCanvas"></canvas>
+        
+        <!-- ═══════ Control Panel ═══════ -->
+        <div id="controlPanel" class="control-panel">
+            <div class="panel-handle" id="panelHandle">⋮⋮</div>
+            
+            <button class="ctrl-btn close-btn" onclick="closeApp()" title="إغلاق">✕</button>
+            
+            <div class="arrow-group">
+                <button class="ctrl-btn arrow-btn" onclick="movePoint(0,-1)" title="أعلى">▲</button>
+                <div class="arrow-row">
+                    <button class="ctrl-btn arrow-btn" onclick="movePoint(-1,0)" title="يسار">◄</button>
+                    <button class="ctrl-btn arrow-btn" onclick="movePoint(1,0)" title="يمين">►</button>
+                </div>
+                <button class="ctrl-btn arrow-btn" onclick="movePoint(0,1)" title="أسفل">▼</button>
+            </div>
+
+            <div class="divider"></div>
+            
+            <button class="ctrl-btn" id="btnSwitch" onclick="switchPoint()" title="تبديل النقطة">
+                <span id="switchLabel">A</span>
+                <span class="indicator" id="switchIndicator"></span>
+            </button>
+            
+            <button class="ctrl-btn" id="btnLock" onclick="toggleLock()" title="قفل">🔒</button>
+            
+            <button class="ctrl-btn" id="btnColor" onclick="cycleColor()" title="لون الخط">
+                🎨
+                <span class="color-dot" id="colorDot"></span>
+            </button>
+            
+            <button class="ctrl-btn" id="btnRecalibrate" onclick="recalibrate()" title="إعادة معايرة">⊞</button>
+
+            <div class="color-label" id="colorLabel">أبيض</div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
